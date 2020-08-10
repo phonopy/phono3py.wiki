@@ -1,4 +1,4 @@
-##Error in creating FORCES_FC3 from vasprun.xml
+## Error in creating FORCES_FC3 from vasprun.xml
 
 For example/Si-PBEsol, you should get something like below.  When I intentionally break xml structure of vasprun.xml of no 3, I get the following result:
 
@@ -26,3 +26,7 @@ counter (file index): 1 2 3 Traceback (most recent call last):
 ```
 
 Now the "counter" stops at no 3. So you can doubt the vaspurn.xml is broken. In the previous versions of phono3py, the number may be shifted +/-1.
+
+## My calculated thermal conductivity value disagrees with experiments/calculations in literature. Why?
+
+Calculation results depend on many parameters, e.g., theoretical approximations, input parameters of force calculators (energy cutoff etc), or details of implementation of employed codes. So if we want to discuss, the detailed calculation parameters have to be provided. However, just copying and pasting those input files on the mailing list are not accepted. Before submitting a question, we have to consider our problem carefully and summarize it easy to understand for people who want to answer.
