@@ -34,10 +34,11 @@ Calculation results depend on many parameters, e.g., theoretical approximations,
 ## How to determine `--dim`, `--dim-fc2`, `--cutoff-pair`
 
 ### `--dim`
-Supercell has to be enough large to well describe interaction among three atoms (fc3). This depends on each compound and so we have to test changing from smaller supercell size to larger systematically. Without specifying `--dim-fc2`, atomic pair interaction (fc2) is also calculated from the same supercell size for fc3. We can start with ~30 atoms supercell and increasing the size gradually.
+Supercell has to be large enough to well describe interaction among three atoms (fc3). This depends on each compound and so we have to test changing from smaller supercell size to larger systematically. Without specifying `--dim-fc2`, atomic pair interaction (fc2) is also calculated from the same supercell size for fc3. We can start with ~30 atoms supercell and increase the size gradually.
 
 ### `--dim-fc2`
 We may expect the interaction range is shorter in fc3 than fc2. So we can separately calculate them. This has to be determined by checking the convergence of interested value over fc2 supercell size. ~100 atoms supercell for fc2 is often a good choice for lattice thermal conductivity calculation, and then we should increase the supercell size gradually for more accuracy.
 
 ### `--cutoff-pair`
-We can systematically increase `--cutoff-pair` distance for a fixed fc3 supercell size. When increasing the distance, only newly appearing displacement pairs are necessary to calculate. So there is no loss of computational resource when increasing. Therefore we can start with small `--cutoff-pair` distance and gradually increase it. The detailed procedure is written here, https://phonopy.github.io/phono3py/cutoff-pair.html.
+We can systematically increase `--cutoff-pair` distance for a fixed fc3 supercell size. When increasing the distance, only newly appearing displacement pairs are necessary to calculate. So there is no loss of computational resources when increasing. Therefore we can start with a
+small `--cutoff-pair` distance and gradually increase it. The detailed procedure is written here, https://phonopy.github.io/phono3py/cutoff-pair.html.
