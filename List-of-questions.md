@@ -30,3 +30,14 @@ Now the "counter" stops at no 3. So you can doubt the vaspurn.xml is broken. In 
 ## My calculated thermal conductivity value disagrees with experiments/calculations in literature. Why?
 
 Calculation results depend on many parameters, e.g., theoretical approximations, input parameters of force calculators (energy cutoff etc), or details of implementation of employed codes. So if we want to discuss, the detailed calculation parameters have to be provided. However, just copying and pasting those input files on the mailing list are not accepted. Before submitting a question, we have to consider our problem carefully and summarize it easy to understand for people who want to answer.
+
+## How to determine `--dim`, `--dim-fc2`, `--cutoff-pair`
+
+### `--dim`
+Supercell has to be enough large to well describe interaction among three atoms (fc3). This depends on each compound and so we have to test changing from smaller supercell size to larger systematically. Without specifying `--dim-fc2`, atomic pair interaction (fc2) is also calculated from the same supercell size for fc3. We can start with ~30 atoms supercell and increasing the size gradually.
+
+### `--dim-fc2`
+We may expect the interaction range is shorter in fc3 than fc2. So we can separately calculate them. This has to be determined by checking the convergence of interested value over fc2 supercell size. ~100 atoms supercell for fc2 is often a good choice for lattice thermal conductivity calculation, and then we should increase the supercell size gradually for more accuracy.
+
+### `--cutoff-pair`
+We can systematically increase `--cutoff-pair` distance for a fixed fc3 supercell size. When increasing the distance, only newly appearing displacement pairs are necessary to calculate. So there is no loss of computational resource when increasing. Therefore we can start with small `--cutoff-pair` distance and gradually increase it. The detailed procedure is written here, https://phonopy.github.io/phono3py/cutoff-pair.html.
