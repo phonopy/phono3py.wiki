@@ -42,3 +42,6 @@ We may expect the interaction range is shorter in fc3 than fc2. So we can separa
 ### `--cutoff-pair`
 We can systematically increase `--cutoff-pair` distance for a fixed fc3 supercell size. When increasing the distance, only newly appearing displacement pairs are necessary to calculate. So there is no loss of computational resources when increasing. Therefore we can start with a
 small `--cutoff-pair` distance and gradually increase it. The detailed procedure is written here, https://phonopy.github.io/phono3py/cutoff-pair.html. An example is found in the appendix of this paper https://doi.org/10.1103/PhysRevB.97.224306 (open access).
+
+## Without `FORCES_FC2`, how can `fc2.hdf5` be obtained?
+`FORCES_FC2` is optional. `fc2.hdf5` is generated from `FORCES_FC3`. When we want to use a larger supercell for fc2 than that for fc3, i.e., different supercell sizes for fc2 and fc3, `FORCES_FC2` is used together with the `--dim-fc2` option. 
