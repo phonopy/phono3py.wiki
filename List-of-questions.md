@@ -45,3 +45,6 @@ small `--cutoff-pair` distance and gradually increase it. The detailed procedure
 
 ## Without `FORCES_FC2`, how can `fc2.hdf5` be obtained?
 `FORCES_FC2` is optional. `fc2.hdf5` is generated from `FORCES_FC3`. When we want to use a larger supercell for fc2 than that for fc3, i.e., different supercell sizes for fc2 and fc3, `FORCES_FC2` is used together with the `--dim-fc2` option. 
+
+## `fc3.hdf5` and `fc2.hdf5` are not created from `FORCES_FC3` made with `--cutoff-pair`.
+To understand the procedure well, please try the steps written for Si-PBE (https://phonopy.github.io/phono3py/cutoff-pair.html#the-test). The data is found in an example directory.
